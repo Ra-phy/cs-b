@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf8">
+  <title>Free shipping, until checkout — Fragrance CRO case study</title>
+  <meta name="description" content="How I investigated a fragrance store’s conversion decline, identified a shipping charge at checkout and tracked recovery from 2.22% to 3.77% within two weeks.">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/fragrance.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="study.js" defer></script>
+  <noscript>
+    <style>
+      .switch, .menu-button { display: none; }
+      @media (max-width: 47rem) {
+        .masthead { position: static; }
+        .nav-layout { display: grid; gap: .5rem; padding-block: 1rem; height: auto; }
+        nav { display: flex; position: static; gap: 1rem; box-shadow: none; padding: 0; flex-wrap: wrap; }
+        nav a { font-size: .95rem; border: 0; padding: .2rem 0; }
+      }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="layers" viewBox="0 0 32 32">
+      <path d="M1 9 16 1.5 31 9 16 16.5Z M1 16l4.5-2.25L16 19l10.5-5.25L31 16l-15 7.5Z M1 23l4.5-2.25L16 26l10.5-5.25L31 23l-15 7.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+    </symbol>
+    <symbol id="outline" viewBox="0 0 200 84">
+      <path d="M168 11C142 -1 54 4 20 22C-14 41 9 74 74 78C125 82 192 68 195 41C197 15 151 6 104 7C55 7 14 19 8 36C2 55 34 68 56 70"/>
+    </symbol>
+    <symbol id="bars" viewBox="0 0 24 24">
+      <path d="M5 20v-6m7 6V4m7 16V9" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="growth" viewBox="0 0 24 24">
+      <path d="m2 18 7.4-7.5 4.2 4.2L22 6m-6.4 0H22v6.4"/>
+    </symbol>
+
+    <symbol id="shop" viewBox="0 0 24 24">
+      <path d="M4 10v11h16V10M3.8 3h16.4l2 5.6a3.4 3.4 0 0 1-6.8.5 3.4 3.4 0 0 1-6.8 0 3.4 3.4 0 0 1-6.8-.5L3.8 3ZM9 21v-6h6v6"/>
+    </symbol>
+    <symbol id="bag" viewBox="0 0 24 24">
+      <path d="M4 7h16l1.25 13A1.25 1.25 0 0 1 20 21.5H4A1.25 1.25 0 0 1 2.75 20L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/>
+    </symbol>
+    <symbol id="truck" viewBox="0 0 24 24">
+      <path d="M3 17H2V5h13v12H8m7 0h1m-1-9h4l3 4v5h-1M16 12h6"/><circle cx="5.5" cy="17.5" r="2.4"/><circle cx="18.5" cy="17.5" r="2.4"/>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M7 2v5M17 2v5M3 10h18m-13 5 2.6 2.6 5.2-5.2"/>
+    </symbol>
+    <symbol id="progression" viewBox="0 0 24 24">
+      <path d="M4 20v-5m6 5v-9m6 9V7m5 13V3" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="replay" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="16" rx="3"/><path d="m10 8 5 3-5 3V8ZM8 22h8"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-layout">
+      <a href="#top" class="wordmark"><svg aria-hidden="true"><use href="#layers"/></svg>Case study</a>
+      <nav aria-label="Case study sections" id="navigation">
+        <a href="#investigation">Investigation</a>
+        <a href="#correction">Correction</a>
+        <a href="#results">Results</a>
+      </nav>
+      <div class="discipline">Ecommerce CRO</div>
+      <button class="menu-button" type="button" aria-controls="navigation" aria-expanded="false">Menu<span aria-hidden="true"></span></button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="opening">
+          <h1 id="headline" class="enter"><span>Free shipping on</span> <span>the product page.</span> <span class="accent">A fee at checkout.</span></h1>
+          <p class="intro enter">When a fragrance store’s conversion rate fell, my client suspected a price increase. I found a second change hiding in the checkout total.</p>
+          <div class="actions enter">
+            <a href="#investigation" class="primary">Read the case study</a>
+            <a href="#results" class="text-link"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg>View results</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="photo"><img src="assets/fragrance.webp" width="1254" height="1254" fetchpriority="high" alt=""></div>
+          <div class="hero-art enter" aria-hidden="true">
+            <div class="note">The mismatch
+              <svg viewBox="0 0 105 104"><path d="M9 5C-2 51 37 82 94 91M70 69q11 15 27 22-13 .5-32 8"/></svg>
+            </div>
+            <div class="slip">
+              <div><svg class="icon"><use href="#shop"/></svg>Product page <b>Free shipping</b></div>
+              <div><svg class="icon"><use href="#bag"/></svg>Checkout <b>Fee added<svg class="ring" viewBox="0 0 200 84"><use href="#outline"/></svg></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="snapshot" aria-label="Conversion rate recovery">
+      <dl class="wrap highlights">
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#bag"/></svg>Conversion before</dt>
+          <dd>2.22<small>%</small></dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Within two weeks</dt>
+          <dd>3.77<small>%</small></dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#progression"/></svg>Percentage points</dt>
+          <dd>+1.55</dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#growth"/></svg>Relative increase</dt>
+          <dd>+69.8<small>%</small></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="investigation" class="wrap block" aria-labelledby="investigation-title">
+      <div class="split enquiry">
+        <div class="prose">
+          <p class="eyebrow" data-reveal>The investigation</p>
+          <h2 id="investigation-title" data-reveal>Was the new price the whole story?</h2>
+          <p data-reveal>The timing made the price increase a plausible explanation. But lowering the price would put margin at risk. I wanted to understand what shoppers encountered between choosing a fragrance and paying for it.</p>
+        </div>
+        <div class="methods">
+          <article data-reveal>
+            <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#progression"/></svg></span>
+            <div>
+              <h3>GA4 funnel analysis</h3>
+              <p>I compared add-to-cart, checkout and purchase rates. I wanted to see whether shoppers were holding back at the product page or running into trouble further along.</p>
+            </div>
+          </article>
+          <article data-reveal>
+            <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#replay"/></svg></span>
+            <div>
+              <h3>Microsoft Clarity</h3>
+              <p>I reviewed session recordings to see the journey from the shopper’s perspective. I compared the delivery terms shown on the product page with the costs displayed at checkout.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="finding">
+        <h3 class="eyebrow" data-reveal>What I found</h3>
+        <p data-reveal>An unintended shipping fee had gone live alongside the price increase. The announcement bar and product pages still promised <strong>free shipping.</strong></p>
+      </div>
+    </section>
+
+    <section class="block correction" id="correction" aria-labelledby="decision-title">
+      <div class="wrap">
+        <div class="split decision">
+          <div>
+            <p class="eyebrow" data-reveal>The correction</p>
+            <h2 id="decision-title" data-reveal>Why I chose a fix over a test.</h2>
+          </div>
+          <div class="prose" data-reveal>
+            <p>A shopper could accept the new price, add the perfume to their bag and still face a higher total at checkout. That surprise could make them reconsider the purchase.</p>
+            <p>I prioritised removing the fee. A price test would have left the incorrect charge in place and made it harder to tell what shoppers were reacting to.</p>
+          </div>
+        </div>
+
+        <figure class="diagram" data-state="before" data-reveal>
+          <div class="diagram-top">
+            <h3>The shopping journey</h3>
+            <div class="switch" role="group" aria-label="Show shipping terms before or after the correction">
+              <button type="button" data-state-choice="before" aria-pressed="true">Before</button>
+              <button type="button" data-state-choice="after" aria-pressed="false">After</button>
+            </div>
+          </div>
+          <div class="journey">
+            <div class="step storefront">
+              <span class="stage-title">Announcement bar</span>
+              <div class="storefront-demo">
+                <div class="promo"><svg class="icon" aria-hidden="true"><use href="#truck"/></svg>Free shipping</div>
+                <div class="ghost-nav" aria-hidden="true">
+                  <span></span><svg class="icon"><use href="#bag"/></svg>
+                </div>
+              </div>
+            </div>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="step">
+              <span class="stage-title">Product page</span>
+              <div class="item-demo">
+                <img alt="" src="assets/fragrance.webp" width="1254" height="1254" loading="lazy">
+                <div><b>Eau de parfum</b><span>Free shipping</span></div>
+              </div>
+            </div>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="step">
+              <span class="stage-title">Checkout</span>
+              <div class="receipt">
+                <div><span>Subtotal</span><span>Product price</span></div>
+                <div class="shipping"><span>Shipping</span><b><span class="charge">Fee added</span><svg class="ring" viewBox="0 0 200 84" aria-hidden="true"><use href="#outline"/></svg></b></div>
+              </div>
+            </div>
+          </div>
+          <figcaption aria-live="polite">
+            <span class="status-mark" aria-hidden="true"></span>
+            <span class="diagram-label">Checkout added a charge after the store had promised free shipping twice.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <div class="block outcome">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <p class="eyebrow" data-reveal>The results</p>
+              <h2 id="results-title" data-reveal>Conversion recovered within two weeks.</h2>
+            </div>
+            <p data-reveal>After the store removed the charge, the share of sessions that ended in a purchase rose from 2.22% to 3.77%. At those rates, that’s about <strong>16 more purchases per 1,000 sessions.</strong></p>
+          </div>
+          <div class="recovery">
+            <div data-reveal><h3>Before correction</h3><p class="lift">2.22<small>%</small></p></div>
+            <svg class="bridge" viewBox="0 0 104 34" aria-hidden="true" data-reveal><path d="M1 17h99m-17-16 17 16-17 16"/></svg>
+            <div data-reveal><h3>After correction</h3><p class="lift">3.77<small>%</small></p></div>
+            <div class="delta" data-reveal>
+              <h3>Observed relative increase</h3>
+              <p class="lift">+69.8<small>%</small></p>
+              <p class="points">+1.55 percentage points</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block wrap evidence">
+        <div class="split evidence-head">
+          <div>
+            <p class="eyebrow" data-reveal>The evidence</p>
+            <h2 data-reveal>The conversion reports, side by side.</h2>
+          </div>
+          <p data-reveal>The earlier period had more than twice as many sessions. To compare the two periods fairly, I looked at the share of sessions reaching each stage.</p>
+        </div>
+        <div class="comparison">
+          <figure data-reveal>
+            <a class="capture" href="assets/before.webp" data-view="before" aria-label="Enlarge the conversion report before the shipping correction">
+              <span class="capture-top"><span>Before correction</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+              <span class="report-image">
+                <img src="assets/before.webp" alt="Before. 113,639 sessions, 6,683 added to cart, 4,395 reached checkout, 2,527 completed a purchase. Conversion rate 2.22%." width="547" height="414" loading="lazy">
+                <svg class="ring" aria-hidden="true" viewBox="0 0 200 84"><use href="#outline"/></svg>
+              </span>
+            </a>
+            <figcaption>113,639 sessions <span>2,527 completed purchases</span></figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="capture" href="assets/after.webp" data-view="after" aria-label="Enlarge the conversion report after the shipping correction">
+              <span class="capture-top"><span>After correction</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+              <span class="report-image">
+                <img src="assets/after.webp" alt="After. 54,113 sessions, 5,707 added to cart, 3,957 reached checkout, 2,042 completed a purchase. Conversion rate 3.77%." width="550" height="417" loading="lazy">
+                <svg class="ring" aria-hidden="true" viewBox="0 0 200 84"><use href="#outline"/></svg>
+              </span>
+            </a>
+            <figcaption>54,113 sessions <span>2,042 completed purchases</span></figcaption>
+          </figure>
+        </div>
+        <div class="funnel split">
+          <div class="prose">
+            <h3 data-reveal>Where the numbers moved</h3>
+            <p data-reveal>The biggest shift came earlier in the journey. The share of sessions with an item added to cart rose by 4.66 percentage points. Checkout reach also grew, from 3.86% to 7.31%.</p>
+          </div>
+          <figure class="chart" data-reveal>
+            <figcaption>Share of all sessions</figcaption>
+            <div class="legend"><span>Before</span><span>After</span></div>
+            <dl class="data-bars">
+              <div><dt>Added to cart</dt><dd><span class="bar" style="--rate:5.88"></span><span class="sr-only">Before </span>5.88%</dd><dd><span class="bar" style="--rate:10.54"></span><span class="sr-only">After </span>10.54%</dd></div>
+              <div><dt>Reached checkout</dt><dd><span class="bar" style="--rate:3.86"></span><span class="sr-only">Before </span>3.86%</dd><dd><span class="bar" style="--rate:7.31"></span><span class="sr-only">After </span>7.31%</dd></div>
+              <div><dt>Purchased</dt><dd><span class="bar" style="--rate:2.22"></span><span class="sr-only">Before </span>2.22%</dd><dd><span class="bar" style="--rate:3.77"></span><span class="sr-only">After </span>3.77%</dd></div>
+            </dl>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <a href="#top" class="wordmark"><svg aria-hidden="true"><use href="#layers"/></svg>Case study</a>
+      <span class="discipline">Ecommerce CRO</span>
+      <a href="#top" class="back">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="toolbar">
+      <h2 id="viewer-title">Conversion report</h2>
+      <div class="viewer-tools">
+        <button type="button" class="toggle-zoom">Zoom in</button>
+        <button type="button" class="close" aria-label="Close image viewer" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="canvas" tabindex="0" role="region" aria-label="Image preview"></div>
+    <div class="switch" role="group" aria-label="Choose a conversion report">
+      <button type="button" aria-pressed="true" data-shot="before">Before</button>
+      <button type="button" aria-pressed="false" data-shot="after">After</button>
+    </div>
+  </dialog>
+</body>
+</html>
